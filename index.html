@@ -1,176 +1,280 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zach's Transport & Assembly</title>
+
+  <title>Zach's Transport &amp; Assembly | Austin &amp; Central Texas</title>
+
+  <meta name="description" content="Professional furniture delivery, furniture assembly, art installation, and TV mounting in Austin and Central Texas. Contact Zach directly for quotes and availability." />
+
+  <meta name="theme-color" content="#082453" />
+
   <style>
+    :root {
+      --navy: #082453;
+      --red: #bf123c;
+      --background: #f8f9fb;
+      --text: #263344;
+      --muted: #657080;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f8ef;
-      color: #1f2f25;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     .page {
       max-width: 900px;
+      min-height: 100vh;
       margin: 0 auto;
-      padding: 40px 22px 70px;
+      padding: 55px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
     }
 
-    img.logo {
-      max-width: 1000px;
-      width: 90%;
-      height: auto;
-      margin: 25px auto 45px;
+    .logo {
       display: block;
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      margin: 0 auto 42px;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
     }
 
     h1 {
-      font-size: 2.7rem;
-      line-height: 1.15;
-      margin-bottom: 10px;
+      color: var(--navy);
+      font-size: 2.6rem;
+      line-height: 1.2;
+      margin: 0 0 16px;
     }
 
-    .subtitle {
-      font-size: 1.35rem;
+    .services {
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 28px;
+      color: var(--navy);
+      margin: 0 0 18px;
+    }
+
+    .service-area {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0 0 26px;
     }
 
     .intro {
       font-size: 1.15rem;
-      max-width: 720px;
-      margin: 0 auto 35px;
+      max-width: 540px;
+      margin: 0 auto 32px;
     }
 
-    .button {
-      display: inline-block;
-      background: #e53935;
-      color: white;
-      text-decoration: none;
-      padding: 16px 28px;
-      border-radius: 10px;
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 12px 0 45px;
-    }
-
-    .section {
-      background: white;
-      border-radius: 18px;
-      padding: 30px;
-      margin: 24px auto;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-      text-align: left;
-    }
-
-    .section h2 {
-      margin-top: 0;
-      text-align: center;
-      font-size: 1.8rem;
-    }
-
-    .benefits {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-
-    .benefit h3 {
-      margin-bottom: 8px;
-      font-size: 1.25rem;
-    }
-
-    .note {
-      font-size: 1.05rem;
-      max-width: 760px;
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 420px;
       margin: 0 auto;
     }
 
-    footer {
-      margin-top: 45px;
-      font-size: 0.9rem;
-      color: #5f6d64;
+    .button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s,
+                  transform 0.2s;
     }
 
-    @media (max-width: 700px) {
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 4px;
+    }
+
+    .button-primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: #14396e;
+      border-color: #14396e;
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .button-secondary:hover {
+      background: #e9eef5;
+    }
+
+    .button-label {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .button-detail {
+      font-size: 1rem;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .trust {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 32px auto 0;
+    }
+
+    .accent {
+      width: 60px;
+      height: 3px;
+      background: var(--red);
+      border-radius: 2px;
+      margin: 36px auto 0;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 55px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 35px 20px 24px;
+      }
+
+      .logo {
+        margin-bottom: 32px;
+      }
+
       h1 {
-        font-size: 2rem;
+        font-size: 2.1rem;
       }
 
-      .subtitle {
-        font-size: 1.15rem;
+      .services {
+        font-size: 1.05rem;
+        line-height: 1.8;
       }
 
-      .benefits {
-        grid-template-columns: 1fr;
+      .service-area {
+        font-size: 0.95rem;
       }
 
-      .section {
-        padding: 24px;
+      .intro {
+        font-size: 1.05rem;
+      }
+
+      .trust {
+        font-size: 0.85rem;
+      }
+
+      footer {
+        padding-top: 40px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button {
+        transition: none;
+      }
+
+      .button:hover {
+        transform: none;
       }
     }
   </style>
 </head>
+
 <body>
   <main class="page">
-    <img class="logo" src="zachslogo.png.webp" alt="Zach's Transport & Assembly LLC logo" />
 
-    <div class="subtitle">New requests are now handled through MOVE THAT COUCH!</div>
+    <img
+      class="logo"
+      src="zachslogo.png.webp"
+      alt="Zach's Transport &amp; Assembly LLC — Austin Based. Texas Wide."
+    />
 
-    <p class="intro">
-      For all of your furniture delivery, assembly, and mounting needs, MOVE THAT COUCH! makes getting quotes and booking service providers easy.
-    </p>
-    
-    <a class="button" href="https://www.movethatcouch.com" target="_blank" rel="noopener">
-      Get Quotes on MOVE THAT COUCH!
-    </a>
+    <section class="content">
 
-    <section class="section">
-      <h2>Why the Change?</h2>
+      <h1>Need a Hand?</h1>
 
-      <div class="benefits">
-        <div class="benefit">
-          <h3>More Quotes, More Choices</h3>
-          <p>
-            Fill out one streamlined request form and get quotes from multiple independent providers in your area.
-          </p>
-        </div>
-
-        <div class="benefit">
-          <h3>A Simpler Booking Experience</h3>
-          <p>
-            Compare quotes, chat with providers, book services, and track progress
-            in one place.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Looking for Zach's Transport & Assembly?</h2>
-      <p class="note">
-        Zach's Transport & Assembly continues to provide select services in the Austin area.
-        <strong>Use referral code ZACH when creating your MOVE THAT COUCH! account to connect with Zach's Transport & Assembly.</strong>
-        When posting a request, select <strong>Your Providers</strong> on the final review step to send your request to Zach's Transport & Assembly first, when the service and location are eligible.
-        If unavailable, you can still open the request to other qualified providers and compare quotes.
+      <p class="services">
+        Furniture Delivery &bull; Furniture Assembly
+        &bull; Art &amp; TV Mounting
       </p>
-    </section>
 
-    <a class="button" href="https://www.movethatcouch.com" target="_blank" rel="noopener">
-      Request Zach or Get Quotes
-    </a>
+      <p class="service-area">
+        Serving Austin and the surrounding Central Texas area since 2019.
+      </p>
+
+      <p class="intro">
+        For quotes, availability, and service inquiries,
+        please contact me directly by text or email.
+      </p>
+
+      <div class="contact-buttons">
+
+        <a class="button button-primary"
+           href="sms:+15129103900">
+          <span class="button-label">Text Me</span>
+          <span class="button-detail">(512) 910-3900</span>
+        </a>
+
+        <a class="button button-secondary"
+           href="mailto:zach@zachstransport.com">
+          <span class="button-label">Email Me</span>
+          <span class="button-detail">
+            zach@zachstransport.com
+          </span>
+        </a>
+
+      </div>
+
+      <p class="trust">
+        Experienced &bull; Professionally Equipped &bull; Insured
+      </p>
+
+      <div class="accent" aria-hidden="true"></div>
+
+    </section>
 
     <footer>
-      © <span id="current-year"></span> Zach's Transport & Assembly LLC
+      &copy; <span id="current-year">2026</span>
+      Zach's Transport &amp; Assembly LLC
     </footer>
+
   </main>
 
   <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+    document.getElementById('current-year').textContent =
+      new Date().getFullYear();
   </script>
 </body>
 </html>
